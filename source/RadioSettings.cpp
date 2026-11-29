@@ -66,6 +66,7 @@ StationsList::AddItem(Station* station)
 	if (FindItem(station->Name()))
 		return false;
 
+	station->Save();
 	return BObjectList<Station>::AddItem(station);
 }
 
@@ -73,18 +74,20 @@ StationsList::AddItem(Station* station)
 bool
 StationsList::RemoveItem(BString* stationName)
 {
-	Station* station = FindItem(stationName);
-	if (station != NULL)
-		return BObjectList<Station>::RemoveItem(station, true);
-	else
-		return false;
+	return RemoveItem(FindItem(stationName));
 }
 
 
 bool
 StationsList::RemoveItem(Station* station)
 {
-	return BObjectList<Station>::RemoveItem(station, false);
+	if (station != NULL) {
+		status_t status = station->Delete();
+		if (status == B_OK)
+			return BObjectList<Station>::RemoveItem(station, true);
+	}
+
+	return false;
 }
 
 
@@ -128,16 +131,6 @@ StationsList::Load()
 void
 StationsList::Save()
 {
-	status_t status;
-	BDirectory* stationsDir = Station::StationDirectory();
-	BEntry stationEntry;
-
-	// Reset BDirectory so it returns all files
-	stationsDir->Rewind();
-
-	while ((status = stationsDir->GetNextEntry(&stationEntry)) == B_OK)
-		stationEntry.Remove();
-
 	EachListItemIgnoreResult<Station, status_t>(this, &Station::Save);
 }
 
