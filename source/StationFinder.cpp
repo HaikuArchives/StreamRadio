@@ -137,8 +137,7 @@ StationFinderService::UpdateKeywords(uint32 searchCapability, const BStringList*
 
 
 StationFinderWindow::StationFinderWindow(BWindow* parent)
-	: BWindow(
-		BRect(), B_TRANSLATE("Find stations"), B_TITLED_WINDOW, B_CLOSE_ON_ESCAPE),
+	: BWindow(BRect(), B_TRANSLATE("Find stations"), B_TITLED_WINDOW, B_CLOSE_ON_ESCAPE),
 	  fCurrentService(NULL),
 	  fCurrentFindByCapability(NULL)
 {
@@ -490,9 +489,10 @@ StationFinderWindow::DoSearch(const char* text)
 	int32 count = fResultView->CountItems();
 	if (count > 0) {
 		BString countText(B_EMPTY_STRING);
-		static BStringFormat format(B_TRANSLATE("{0, plural,"
-			"one{# station}"
-			"other{# stations}}"));
+		static BStringFormat format(
+			B_TRANSLATE("{0, plural,"
+						"one{# station}"
+						"other{# stations}}"));
 		format.Format(countText, fResultView->CountItems());
 		fItemCountBar->SetText(countText);
 	}

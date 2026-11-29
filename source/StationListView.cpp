@@ -138,14 +138,14 @@ StationListViewItem::DrawItem(BView* owner, BRect frame, bool complete)
 	baseline += fontHeight.ascent + fontHeight.descent + fontHeight.leading;
 
 	BString info;
-	info.SetToFormat(B_TRANSLATE_COMMENT("%i kbps", "kilobits per second"),
-		fStation->BitRate() / 1000);
+	info.SetToFormat(
+		B_TRANSLATE_COMMENT("%i kbps", "kilobits per second"), fStation->BitRate() / 1000);
 
 	if (fStation->Mime()->Type() != NULL)
 		info << " | " << fStation->Mime()->Type();
 
-	owner->DrawString(info,
-		frame.LeftTop() + BPoint(fItemHeight - SLV_INSET + SLV_PADDING, baseline));
+	owner->DrawString(
+		info, frame.LeftTop() + BPoint(fItemHeight - SLV_INSET + SLV_PADDING, baseline));
 
 	if (ownerList != nullptr && ownerList->CanPlay() && fStation->Flags(STATION_URI_VALID)) {
 		BBitmap* bnBitmap = _GetButtonBitmap(State());
