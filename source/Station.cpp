@@ -76,7 +76,8 @@ Station::Station(BString name, BString uri)
 	  fListIndex(-1),
 	  fMetaInterval(0),
 	  fChannels(0),
-	  fFlags(0)
+	  fFlags(0),
+	  fUnsaved(true)
 {
 	CheckFlags();
 	if (Flags(STATION_URI_VALID) && !Flags(STATION_HAS_FORMAT))
@@ -98,11 +99,11 @@ Station::Station(const Station& orig)
 	  fSampleRate(orig.fSampleRate),
 	  fUniqueIdentifier(orig.fUniqueIdentifier),
 	  fMetaInterval(orig.fMetaInterval),
-	  fChannels(orig.fChannels)
+	  fChannels(orig.fChannels),
+	  fUnsaved(true)
 {
 	fMime.SetTo(orig.fMime.Type());
 	fLogo = (orig.fLogo) ? new BBitmap(orig.fLogo) : NULL;
-	fUnsaved = true;
 }
 
 
@@ -136,6 +137,9 @@ Station::LoadFromPlsFile(BString Name)
 status_t
 Station::Save()
 {
+	if (!fUnsaved)
+		return B_OK;
+
 	status_t status;
 	BFile stationFile;
 	BDirectory* stationDir = StationDirectory();
@@ -214,6 +218,19 @@ Station::Save()
 
 	stationInfo.SetType(kMimePls);
 	stationFile.Unset();
+
+	fUnsaved = false;
+	return status;
+}
+
+
+status_t
+Station::Delete()
+{
+	BEntry stationEntry;
+	status_t status = stationEntry.SetTo(StationDirectory(), fName.String());
+	if (status == B_OK)
+		status = stationEntry.Remove();
 
 	return status;
 }
