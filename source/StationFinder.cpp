@@ -301,6 +301,7 @@ StationFinderWindow::MessageReceived(BMessage* msg)
 							= (StationListViewItem*)fResultView->RemoveItem(index);
 						item->ClearStation();
 						delete item;
+						_UpdateResultCount();
 					}
 				} else {
 					BString msg;
@@ -492,16 +493,20 @@ StationFinderWindow::DoSearch(const char* text)
 
 	be_app->SetCursor(B_CURSOR_SYSTEM_DEFAULT);
 
-	int32 count = fResultView->CountItems();
-	if (count > 0) {
-		BString countText(B_EMPTY_STRING);
-		static BStringFormat format(
+	_UpdateResultCount();
+}
+
+
+void
+StationFinderWindow::_UpdateResultCount()
+{
+	BString countText(B_EMPTY_STRING);
+	static BStringFormat format(
 			B_TRANSLATE("{0, plural,"
 						"one{# station}"
 						"other{# stations}}"));
-		format.Format(countText, fResultView->CountItems());
-		fItemCountBar->SetText(countText);
-	}
+	format.Format(countText, fResultView->CountItems());
+	fItemCountBar->SetText(countText);
 }
 
 
