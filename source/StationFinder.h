@@ -167,6 +167,7 @@ public:
 	void DoSearch(const char* text);
 
 private:
+	void _UpdateResultCount();
 	void _RebuildSearchForWidget();
 
 private:
