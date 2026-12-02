@@ -137,7 +137,8 @@ StationFinderService::UpdateKeywords(uint32 searchCapability, const BStringList*
 
 
 StationFinderWindow::StationFinderWindow(BWindow* parent)
-	: BWindow(BRect(), B_TRANSLATE("Find stations"), B_TITLED_WINDOW, B_CLOSE_ON_ESCAPE),
+	: BWindow(BRect(), B_TRANSLATE("Find stations"), B_TITLED_WINDOW,
+		B_CLOSE_ON_ESCAPE | B_AUTO_UPDATE_SIZE_LIMITS),
 	  fCurrentService(NULL),
 	  fCurrentFindByCapability(NULL)
 {
@@ -180,16 +181,12 @@ StationFinderWindow::StationFinderWindow(BWindow* parent)
 	BLayoutBuilder::Group<>(this, B_VERTICAL, B_USE_SMALL_SPACING)
 		.SetInsets(B_USE_WINDOW_INSETS)
 		.AddGrid(3, 3, 0.0)
-		.Add(new BStringView("lbServices", B_TRANSLATE("Service:")), 0, 0)
-		.Add(fDdServices, 1, 0)
-		.Add(fBnVisit, 2, 0)
 
 		.Add(new BStringView("lbSearchBy", B_TRANSLATE("Search by:")), 0, 1)
-		.Add(fDdSearchBy, 1, 1)
+		.Add(fDdSearchBy, 1, 1, 2)
 
 		.Add(new BStringView("lbSearchFor", B_TRANSLATE("Search for:")), 0, 2)
 		.Add(fTxSearch, 1, 2)
-		.Add(fKwSearch, 1, 2)
 		.Add(fBnSearch, 2, 2)
 		.GetLayout(&fSearchGrid)
 		.End()
@@ -197,11 +194,18 @@ StationFinderWindow::StationFinderWindow(BWindow* parent)
 		.Add(new BScrollView("scrollResult", fResultView, 0, false, true), 0.9)
 
 		.AddGroup(B_HORIZONTAL)
+		.Add(fBnVisit)
+		.AddGlue()
 		.Add(fItemCountBar)
 		.AddGlue()
 		.Add(fBnAdd)
 		.End()
 		.End();
+
+	if (stationFinderServices.CountItems() > 1) {
+		fSearchGrid->AddView(new BStringView("lbServices", B_TRANSLATE("Service:")), 0, 0);
+		fSearchGrid->AddView(fDdServices, 1, 0, 2);
+	}
 
 	fBnAdd->SetEnabled(false);
 
@@ -212,7 +216,7 @@ StationFinderWindow::StationFinderWindow(BWindow* parent)
 	ResizeToPreferred();
 
 	BRect rect = parent->Bounds();
-	ResizeBy(rect.Width() * 0.1, rect.Height() * 0.2);
+	ResizeBy(rect.Width() * 0.4, rect.Height() * 0.2);
 	rect = parent->Frame();
 	rect.OffsetBySelf(rect.Width() * 0.3, rect.Height() * 0.1);
 	MoveTo(rect.LeftTop());
@@ -401,6 +405,8 @@ StationFinderWindow::SelectService(int index)
 
 	if (fDdSearchBy->CountOptions() != 0)
 		SelectCapability(0);
+
+	fBnVisit->SetToolTip(serviceName->String());
 }
 
 
@@ -514,7 +520,8 @@ StationFinderWindow::_RebuildSearchForWidget()
 			fKwSearch->AddOption(fCurrentFindByCapability->Keywords()->StringAt(i), i);
 
 		fSearchGrid->RemoveView(fTxSearch);
-		fSearchGrid->AddView(fKwSearch, 1, 2);
+		fSearchGrid->RemoveView(fBnSearch);
+		fSearchGrid->AddView(fKwSearch, 1, 2, 2);
 
 		fKwSearch->SetEnabled(true);
 		fTxSearch->SetEnabled(false);
@@ -524,6 +531,7 @@ StationFinderWindow::_RebuildSearchForWidget()
 	} else {
 		fSearchGrid->RemoveView(fKwSearch);
 		fSearchGrid->AddView(fTxSearch, 1, 2);
+		fSearchGrid->AddView(fBnSearch, 2, 2);
 
 		fKwSearch->SetEnabled(false);
 		fTxSearch->SetEnabled(true);
