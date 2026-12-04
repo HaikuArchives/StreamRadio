@@ -192,6 +192,9 @@ StationFinderRadioNetwork::FindBy(
 			 parsedData->GetInfo(B_MESSAGE_TYPE, index, &name, &type, &count) == B_OK; index++) {
 			BMessage stationMessage;
 			if (parsedData->FindMessage(name, &stationMessage) == B_OK) {
+				if (stationMessage.GetDouble("hls", 0) == 1.0)
+					continue;
+
 				Station* station = new Station("unknown");
 				if (station == NULL)
 					continue;
