@@ -29,8 +29,6 @@
 
 // Notification Messages
 #define MSG_PLAYER_STATE_CHANGED 'mPSC'	 // "player" = StreamPlayer*, "state" = int32(playState)
-#define MSG_PLAYER_BUFFER_LEVEL \
-	'mPBL'	// "player" = StreamPlayer*, "level" = float percent buffer filled
 
 
 class Station;

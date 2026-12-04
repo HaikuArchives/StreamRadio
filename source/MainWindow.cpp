@@ -376,21 +376,6 @@ MainWindow::MessageReceived(BMessage* message)
 			break;
 		}
 
-		case MSG_PLAYER_BUFFER_LEVEL:
-		{
-			StreamPlayer* player = NULL;
-			status_t status = message->FindPointer("player", (void**)&player);
-			float level = message->GetFloat("level", 0.0f);
-			if (player != NULL && status == B_OK) {
-				Station* station = player->GetStation();
-				StationListViewItem* stationItem = fStationList->Item(station);
-				if (stationItem != NULL)
-					stationItem->SetFillRatio(level);
-			}
-
-			break;
-		}
-
 		case MSG_META_CHANGE:
 		{
 			BString meta = B_TRANSLATE("%station% now plays %title%");

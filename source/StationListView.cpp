@@ -161,25 +161,6 @@ StationListViewItem::DrawItem(BView* owner, BRect frame, bool complete)
 
 
 void
-StationListViewItem::DrawBufferFillBar(BView* owner, BRect frame)
-{
-	if (State() == StreamPlayer::Playing || State() == StreamPlayer::Buffering) {
-		frame.bottom -= SLV_INSET;
-		frame.left = fItemHeight - SLV_INSET + SLV_PADDING;
-		frame.top = frame.bottom - 5;
-		frame.right -= SLV_PADDING;
-
-		owner->SetHighColor(tint_color(ui_color(B_MENU_BACKGROUND_COLOR), B_LIGHTEN_2_TINT));
-		owner->FillRect(frame);
-		owner->SetHighColor(200, 30, 0);
-
-		frame.right = frame.left + frame.Width() * fFillRatio;
-		owner->FillRect(frame);
-	}
-}
-
-
-void
 StationListViewItem::Update(BView* owner, const BFont* font)
 {
 	SetHeight(fItemHeight);
@@ -209,18 +190,6 @@ StationListViewItem::_GetButtonBitmap(StreamPlayer::PlayState state)
 		sButtonBitmap[state] = Utils::ResourceBitmap(RES_BN_STOPPED + state, fItemHeight);
 
 	return sButtonBitmap[state];
-}
-
-
-void
-StationListViewItem::SetFillRatio(float fillRatio)
-{
-	fFillRatio = fillRatio;
-	if (fList->LockLooperWithTimeout(0) == B_OK) {
-		BRect frame = fList->ItemFrame(fList->IndexOf(this));
-		DrawBufferFillBar(fList, frame);
-		fList->UnlockLooper();
-	}
 }
 
 
