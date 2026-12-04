@@ -502,9 +502,9 @@ StationFinderWindow::_UpdateResultCount()
 {
 	BString countText(B_EMPTY_STRING);
 	static BStringFormat format(
-			B_TRANSLATE("{0, plural,"
-						"one{# station}"
-						"other{# stations}}"));
+		B_TRANSLATE("{0, plural,"
+					"one{# station}"
+					"other{# stations}}"));
 	format.Format(countText, fResultView->CountItems());
 	fItemCountBar->SetText(countText);
 }
