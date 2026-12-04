@@ -55,12 +55,10 @@ public:
 	virtual ~StationListViewItem();
 	virtual void DrawItem(BView* owner, BRect frame, bool complete);
 
-	void DrawBufferFillBar(BView* owner, BRect frame);
 	virtual void Update(BView* owner, const BFont* font);
 	Station* GetStation() { return fStation; }
 	void ClearStation() { fStation = NULL; }
 	void StateChanged(StreamPlayer::PlayState newState);
-	void SetFillRatio(float fillRatio);
 
 	StreamPlayer* Player() { return fPlayer; }
 	StreamPlayer::PlayState State();
@@ -76,7 +74,6 @@ private:
 	class Station* fStation;
 	StationListView* fList;
 
-	float fFillRatio;
 	float fItemHeight;
 };
 
