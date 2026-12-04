@@ -110,12 +110,13 @@ StationListViewItem::DrawItem(BView* owner, BRect frame, bool complete)
 		ui_color(IsSelected() ? B_LIST_SELECTED_ITEM_TEXT_COLOR : B_LIST_ITEM_TEXT_COLOR));
 	owner->SetLowColor(background);
 
-	BRect target(SLV_INSET, SLV_INSET, fItemHeight - 2 * SLV_INSET, fItemHeight - 2 * SLV_INSET);
+	// An extra vertical pixel cut due to the bottom "separator" we've just drawn
+	BRect target(SLV_INSET, SLV_INSET, fItemHeight - SLV_INSET - 1, fItemHeight - SLV_INSET - 2);
 	target.OffsetBy(frame.LeftTop());
 
 	if (fStation->Logo() != NULL) {
 		BRect bounds = fStation->Logo()->Bounds();
-		be_control_look->DrawBorder(owner, target, bounds, owner->HighColor(), B_PLAIN_BORDER);
+		be_control_look->DrawBorder(owner, target, frame, owner->HighColor(), B_PLAIN_BORDER);
 		owner->DrawBitmap(fStation->Logo(), bounds, target, B_FILTER_BITMAP_BILINEAR);
 	}
 	if (ownerList != nullptr && ownerList->CanPlay() && fStation->Flags(STATION_URI_VALID)) {
@@ -138,7 +139,7 @@ StationListViewItem::DrawItem(BView* owner, BRect frame, bool complete)
 	owner->SetFont(be_bold_font);
 	owner->SetFontSize(font.Size());
 	owner->DrawString(fStation->Name()->String(),
-		frame.LeftTop() + BPoint(fItemHeight - SLV_INSET + SLV_PADDING, SLV_INSET + baseline));
+		frame.LeftTop() + BPoint(fItemHeight - SLV_INSET + SLV_PADDING, baseline));
 
 	owner->SetFont(be_plain_font);
 	owner->SetFontSize(ceilf(font.Size() * 0.8));
@@ -245,7 +246,8 @@ StationListView::InitiateDrag(BPoint point, int32 dragIndex, bool wasSelected)
 	message.what = MSG_STATION_ORDER;
 	message.AddInt32("index", dragIndex);
 
-	BRect dragRect(0.0f, 0.0f, Bounds().Width(), sItem->Height());
+	// Reduced height, we don't want the separator line
+	BRect dragRect(0.0f, 0.0f, Bounds().Width() - 1, sItem->Height() - 2);
 	BBitmap* dragBitmap = new BBitmap(dragRect, B_RGB32, true);
 	if (dragBitmap->IsValid()) {
 		BView* view = new BView(dragBitmap->Bounds(), "dragview", B_FOLLOW_NONE, B_WILL_DRAW);
