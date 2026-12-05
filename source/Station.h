@@ -54,6 +54,7 @@ public:
 
 	status_t InitCheck();
 	status_t Save();
+	status_t Delete();
 	status_t RetrieveStreamUrl();
 	status_t Probe();
 	status_t ProbeBuffer(BPositionIO* buffer);
