@@ -124,8 +124,8 @@ StationListViewItem::DrawItem(BView* owner, BRect frame, bool complete)
 			owner->PushState();
 			owner->SetDrawingMode(B_OP_OVER);
 			owner->SetBlendingMode(B_PIXEL_ALPHA, B_ALPHA_OVERLAY);
-			owner->DrawBitmap(bnBitmap,
-				BPoint(target.left, target.top + (target.Height() - target.Width()) / 2));
+			owner->DrawBitmap(
+				bnBitmap, BPoint(target.left, target.top + (target.Height() - target.Width()) / 2));
 			owner->PopState();
 		}
 	}
@@ -198,7 +198,7 @@ StationListViewItem::_GetButtonBitmap(StreamPlayer::PlayState state, float width
 		return NULL;
 
 	if (sButtonBitmap[state] == NULL)
-          sButtonBitmap[state] = Utils::ResourceBitmap(RES_BN_STOPPED + state, width);
+		sButtonBitmap[state] = Utils::ResourceBitmap(RES_BN_STOPPED + state, width);
 
 	return sButtonBitmap[state];
 }
