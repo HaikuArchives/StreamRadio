@@ -30,14 +30,14 @@
 
 
 BBitmap*
-Utils::GetBrowserIcon()
+Utils::GetBrowserIcon(float height)
 {
 	char browserSignatur[B_MIME_TYPE_LENGTH];
 	BMimeType mimeType("application/x-vnd.Be.URL.https");
 	mimeType.GetPreferredApp(browserSignatur);
 
 	BBitmap* icon
-		= new BBitmap(BRect(BPoint(0, 0), be_control_look->ComposeIconSize(B_MINI_ICON)), B_RGBA32);
+		= new BBitmap(BRect(BPoint(0, 0), BSize(height, height)), B_RGBA32);
 	icon_size iconSize = (icon_size)(icon->Bounds().Width() + 1);
 
 	mimeType.SetTo(browserSignatur);

@@ -52,10 +52,10 @@ StationPanel::StationPanel(MainWindow* mainWindow, bool expanded)
 		= new BTextControl("surl", B_TRANSLATE("Website:"), "-", new BMessage(MSG_CHG_STATIONURL));
 
 	fVisitStation = new BButton("bnVisitStation", "", new BMessage(MSG_VISIT_STATION));
-	fVisitStation->SetIcon(Utils::GetBrowserIcon());
 	fStationUrl->GetPreferredSize(NULL, &height);
 	BSize size(height, height);
 	fVisitStation->SetExplicitSize(size);
+	fVisitStation->SetIcon(Utils::GetBrowserIcon(height - 6));
 
 	fVolume = new BSlider("volume", NULL, new BMessage(MSG_CHG_VOLUME), 0, 100, B_VERTICAL);
 	fVolume->SetModificationMessage(new BMessage(MSG_CHG_VOLUME));
