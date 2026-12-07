@@ -149,12 +149,11 @@ StationFinderWindow::StationFinderWindow(BWindow* parent)
 	fKwSearch = new BOptionPopUp("fKwSearch", NULL, new BMessage(MSG_KWSEARCH));
 
 	fBnSearch = new BButton("fBnSearch", NULL, new BMessage(MSG_BNSEARCH));
-	fBnSearch->SetIcon(Utils::ResourceBitmap(
-		RES_BN_SEARCH, be_control_look->ComposeIconSize(B_MINI_ICON).Height() - 1));
 	float height;
 	fKwSearch->GetPreferredSize(NULL, &height);
 	BSize size(height, height);
 	fBnSearch->SetExplicitSize(size);
+	fBnSearch->SetIcon(Utils::ResourceBitmap(RES_BN_SEARCH, height - 13));
 
 	fDdServices = new BOptionPopUp("fDdServices", NULL, new BMessage(MSG_SELECT_SERVICE));
 	int currentServiceIndex = 0;
@@ -167,8 +166,8 @@ StationFinderWindow::StationFinderWindow(BWindow* parent)
 	}
 
 	fBnVisit = new BButton("fBnVisit", "", new BMessage(MSG_VISIT_SERVICE));
-	fBnVisit->SetIcon(Utils::GetBrowserIcon());
 	fBnVisit->SetExplicitSize(size);
+	fBnVisit->SetIcon(Utils::GetBrowserIcon(height - 7));
 
 	fDdSearchBy = new BOptionPopUp("fDdSearchBy", NULL, new BMessage(MSG_SEARCH_BY));
 

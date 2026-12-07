@@ -28,7 +28,7 @@
 
 class Utils {
 public:
-	static BBitmap* GetBrowserIcon();
+	static BBitmap* GetBrowserIcon(float height);
 	static BBitmap* ResourceBitmap(int32 id, float height);
 };
 
