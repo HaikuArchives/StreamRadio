@@ -157,17 +157,6 @@ StationListViewItem::DrawItem(BView* owner, BRect frame, bool complete)
 
 	owner->DrawString(
 		info, frame.LeftTop() + BPoint(fItemHeight - SLV_INSET + SLV_PADDING, baseline));
-
-	if (ownerList != nullptr && ownerList->CanPlay() && fStation->Flags(STATION_URI_VALID)) {
-		BBitmap* bnBitmap = _GetButtonBitmap(State());
-		if (bnBitmap != NULL) {
-			owner->PushState();
-			owner->SetDrawingMode(B_OP_OVER);
-			owner->SetBlendingMode(B_PIXEL_ALPHA, B_ALPHA_OVERLAY);
-			owner->DrawBitmap(bnBitmap, bnBitmap->Bounds(), target);
-			owner->PopState();
-		}
-	}
 }
 
 
