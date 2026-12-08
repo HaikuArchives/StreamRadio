@@ -36,8 +36,7 @@ Utils::GetBrowserIcon(float height)
 	BMimeType mimeType("application/x-vnd.Be.URL.https");
 	mimeType.GetPreferredApp(browserSignatur);
 
-	BBitmap* icon
-		= new BBitmap(BRect(BPoint(0, 0), BSize(height, height)), B_RGBA32);
+	BBitmap* icon = new BBitmap(BRect(BPoint(0, 0), BSize(height, height)), B_RGBA32);
 	icon_size iconSize = (icon_size)(icon->Bounds().Width() + 1);
 
 	mimeType.SetTo(browserSignatur);
