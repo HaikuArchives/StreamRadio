@@ -1,51 +1,53 @@
-1	English	application/x-vnd.Fishpond-StreamRadio	3899182532
+1	English	application/x-vnd.Fishpond-StreamRadio	1098353061
+Added station %s to list	MainWindow		Added station %s to list
+About	MainWindow		About
+Allow parallel playback	MainWindow		Allow parallel playback
+OK	MainWindow		OK
+Check station	MainWindow		Check station
+%station% now plays %title%	MainWindow		%station% now plays %title%
+Unknown station	MainWindow		Unknown station
+Station	MainWindow		Station
+Quit	MainWindow		Quit
+Find stations	StationFinder		Find stations
+%i kbps	StationList	kilobits per second	%i kbps
+Tag:	StationPanel		Tag:
+File %s could not be loaded as a station	MainWindow		File %s could not be loaded as a station
+Now playing %s	MainWindow		Now playing %s
+Station %s did not respond correctly and could not be added	StationFinder		Station %s did not respond correctly and could not be added
+Search	MainWindow		Search
+OK	Station		OK
+Website:	StationPanel		Website:
+Country	StationFinderRadioNetwork		Country
+Service:	StationFinder		Service:
+Stop	MainWindow		Stop
+Choose term	StationFinder		Choose term
+Language	StationFinderRadioNetwork		Language
+Paste Shoutcast URL	MainWindow		Paste Shoutcast URL
+A player for online radio.	RadioApp		A player for online radio.
+Probing station %station% successful	MainWindow		Probing station %station% successful
+Find stations…	MainWindow		Find stations…
+unknown title	MainWindow		unknown title
 A directory for saving stations has been created in your settings folder. Link this directory to your deskbar menu to play stations directly.	Station		A directory for saving stations has been created in your settings folder. Link this directory to your deskbar menu to play stations directly.
 Station %s did not respond correctly and could not be added	MainWindow		Station %s did not respond correctly and could not be added
 OK	StationFinder		OK
 Stations directory created	Station		Stations directory created
-Allow parallel playback	MainWindow		Allow parallel playback
-About	MainWindow		About
-Added station %s to list	MainWindow		Added station %s to list
 Search for:	StationFinder		Search for:
-OK	MainWindow		OK
 Remove station	MainWindow		Remove station
-Check station	MainWindow		Check station
 Add station failed	StationFinder		Add station failed
-%station% now plays %title%	MainWindow		%station% now plays %title%
-Unknown station	MainWindow		Unknown station
+{0, plural,one{# station}other{# stations}}	StationFinder		{0, plural,one{# station}other{# stations}}
 Name	StationFinderRadioNetwork		Name
-Station	MainWindow		Station
 Stream:	StationPanel		Stream:
-Find stations	StationFinder		Find stations
-Quit	MainWindow		Quit
-Tag:	StationPanel		Tag:
 StreamRadio: Choose logo	MainWindow		StreamRadio: Choose logo
-File %s could not be loaded as a station	MainWindow		File %s could not be loaded as a station
-Now playing %s	MainWindow		Now playing %s
 Failed playing station %s: %s	MainWindow		Failed playing station %s: %s
-Station %s did not respond correctly and could not be added	StationFinder		Station %s did not respond correctly and could not be added
 Add station failed	MainWindow		Add station failed
 Add	StationFinder		Add
-Search	MainWindow		Search
-OK	Station		OK
 StreamRadio	System name		StreamRadio
-Website:	StationPanel		Website:
-Country	StationFinderRadioNetwork		Country
-Service:	StationFinder		Service:
 Probing station %station% failed	MainWindow		Probing station %station% failed
 Help…	MainWindow		Help…
 Usage: StreamRadio <filename>\n<filename> should be a Shoutcast playlist file.\nIf the station already exists, it is made to play otherwise it is added.\n	RadioApp		Usage: StreamRadio <filename>\n<filename> should be a Shoutcast playlist file.\nIf the station already exists, it is made to play otherwise it is added.\n
 App	MainWindow		App
-Stop	MainWindow		Stop
 Tag	StationFinderRadioNetwork		Tag
 Name:	StationPanel		Name:
-Language	StationFinderRadioNetwork		Language
-Choose term	StationFinder		Choose term
 Search by:	StationFinder		Search by:
-A player for online radio.	RadioApp		A player for online radio.
 Choose logo…	MainWindow		Choose logo…
-Paste Shoutcast URL	MainWindow		Paste Shoutcast URL
-Probing station %station% successful	MainWindow		Probing station %station% successful
-Find stations…	MainWindow		Find stations…
 Play	MainWindow		Play
-unknown title	MainWindow		unknown title
