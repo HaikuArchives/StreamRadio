@@ -1,0 +1,27 @@
+v1.1
+* Fix dropouts with some stations
+* Do searches in separate thread to avoid blocking the GUI
+* Make main window width resizeable
+* Open station search window relative to main window
+* Save window size and position and last selected station
+* Resize logos according to font size
+* Many little GUI tweaks
+* Remove unneeded search options "Unique ID" and "Codec"
+* Remove "Service" option, since there's curently just one
+* Don't list stations using HTML Live Streaming (HLS), which the app doesn't support yet
+* Add ordering stations via drag'n'drop
+* Add context menu for items in station list
+* Add menu to change station logo
+* Save logos with a max. width of 350 pixels to keep files small
+* Only save stations when needed, not all on quit
+* Updated online help
+* Updated translations
+
+
+v1.0.1
+* Fixed station search due to changed RadioNetwork API
+* New and updated translations
+
+
+v1.0
+*First official release since at HaikuArchives
