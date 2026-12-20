@@ -1,4 +1,15 @@
-1	Indonesian	application/x-vnd.Fishpond-StreamRadio	1780791103
+1	Indonesian	application/x-vnd.Fishpond-StreamRadio	1098353061
+{0, plural,one{# station}other{# stations}}	StationFinder		{0, plural,one{# station}other{# stations}}
+Add	StationFinder		Tambah
+Add station failed	StationFinder		Gagal menambahkan stasiun
+Choose term	StationFinder		Choose term
+Find stations	StationFinder		Temukan stasiun
+OK	StationFinder		OKE
+Search by:	StationFinder		Search by:
+Search for:	StationFinder		Search for:
+Service:	StationFinder		Service:
+Station %s did not respond correctly and could not be added	StationFinder		Stasiun %s tidak merespon sehingga tidak bisa ditambahkan
+%i kbps	StationList	kilobits per second	%i kbps
 %station% now plays %title%	MainWindow		%station% sekarang memutar %title%
 About	MainWindow		Tentang
 Add station failed	MainWindow		Menambahkan stasiun gagal
@@ -6,6 +17,7 @@ Added station %s to list	MainWindow		Menambah stasiun %s ke daftar
 Allow parallel playback	MainWindow		Ijinkan pemutaran paralel
 App	MainWindow		Aplikasi
 Check station	MainWindow		Memeriksa stasiun
+Choose logo…	MainWindow		Choose logo…
 Failed playing station %s: %s	MainWindow		Gagal memutar stasiun %s: %s
 File %s could not be loaded as a station	MainWindow		Berkas %s tidak bisa dimuat sebagai stasiun
 Find stations…	MainWindow		Cari stasiun…
@@ -13,6 +25,7 @@ Help…	MainWindow		Tolong…
 Now playing %s	MainWindow		Sekarang memutar %s
 OK	MainWindow		OKE
 Paste Shoutcast URL	MainWindow		Tempel URL Shoutcast 
+Play	MainWindow		Play
 Probing station %station% failed	MainWindow		Menyelidiki stasiun %station% gagal
 Probing station %station% successful	MainWindow		Menyelidiki %station% berhasil
 Quit	MainWindow		Keluar
@@ -20,6 +33,8 @@ Remove station	MainWindow		Hapus stasiun
 Search	MainWindow		Mencari
 Station	MainWindow		Stasiun
 Station %s did not respond correctly and could not be added	MainWindow		Stasiun %s tidak merespon dengan benar dan tidak bisa ditambahkan
+Stop	MainWindow		Stop
+StreamRadio: Choose logo	MainWindow		StreamRadio: Choose logo
 Unknown station	MainWindow		Stasiun tak-dikenal
 unknown title	MainWindow		judul anonim
 A directory for saving stations has been created in your settings folder. Link this directory to your deskbar menu to play stations directly.	Station		Direktori untuk menyimpan stasiun telah dibuat di folder pengaturan Anda. Tautkan direktori ini ke menu deskbar Anda untuk memutar stasiun secara langsung.
@@ -27,18 +42,12 @@ OK	Station		OKE
 Stations directory created	Station		Direktori stasiun dibuat
 A player for online radio.	RadioApp		Pemutar radio online.
 Usage: StreamRadio <filename>\n<filename> should be a Shoutcast playlist file.\nIf the station already exists, it is made to play otherwise it is added.\n	RadioApp		Penggunaan: StreamRadio <filename>\n<filename> harus merupakan file shoutcast.\nJika stasiun sudah ada, itu dibuat untuk diputar jika tidak maka akan ditambahkan.\n
-Add	StationFinder		Tambah
-Add station failed	StationFinder		Gagal menambahkan stasiun
-Find stations	StationFinder		Temukan stasiun
-OK	StationFinder		OKE
-Search by	StationFinder		Cari berdasarkan
-Search for	StationFinder		Pencarian untuk
-Service	StationFinder		Servis
-Station %s did not respond correctly and could not be added	StationFinder		Stasiun %s tidak merespon sehingga tidak bisa ditambahkan
-Community Radio Browser	StationFinderRadioNetwork		Browser Radio Komunitas
-Genre	StationPanel		Aliran
-Name	StationPanel		Nama
-Station URL	StationPanel		Stasiun URL 
-Stream URL	StationPanel		Aliran URL
-listenlive.eu [experimental]	StationFinderListenLive		listenlive.eu [eksperimen]
+Country	StationFinderRadioNetwork		Country
+Language	StationFinderRadioNetwork		Language
+Name	StationFinderRadioNetwork		Name
+Tag	StationFinderRadioNetwork		Tag
+Name:	StationPanel		Name:
+Stream:	StationPanel		Stream:
+Tag:	StationPanel		Tag:
+Website:	StationPanel		Website:
 StreamRadio	System name		StreamRadio

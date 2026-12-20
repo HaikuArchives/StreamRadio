@@ -1,4 +1,15 @@
-1	Portuguese (Brazil)	application/x-vnd.Fishpond-StreamRadio	1780791103
+1	Portuguese (Brazil)	application/x-vnd.Fishpond-StreamRadio	1098353061
+{0, plural,one{# station}other{# stations}}	StationFinder		{0, plural,one{# station}other{# stations}}
+Add	StationFinder		Adicionar
+Add station failed	StationFinder		Falha ao adicionar estação
+Choose term	StationFinder		Choose term
+Find stations	StationFinder		Localizar estações
+OK	StationFinder		OK
+Search by:	StationFinder		Search by:
+Search for:	StationFinder		Search for:
+Service:	StationFinder		Service:
+Station %s did not respond correctly and could not be added	StationFinder		A estação %s não respondeu corretamente e não pôde ser adicionada
+%i kbps	StationList	kilobits per second	%i kbps
 %station% now plays %title%	MainWindow		%station% está reproduzindo %title%
 About	MainWindow		Sobre
 Add station failed	MainWindow		Falha em adicionar a estação
@@ -6,6 +17,7 @@ Added station %s to list	MainWindow		Estação %s adicionada a lista
 Allow parallel playback	MainWindow		Permitir reprodução paralela
 App	MainWindow		App
 Check station	MainWindow		Verificar estação
+Choose logo…	MainWindow		Choose logo…
 Failed playing station %s: %s	MainWindow		Falha ao tocar estação %s: %s
 File %s could not be loaded as a station	MainWindow		O arquivo %s não pôde ser carregado como uma estação
 Find stations…	MainWindow		Encontrar estações...
@@ -13,6 +25,7 @@ Help…	MainWindow		Ajuda…
 Now playing %s	MainWindow		Reproduzindo %s
 OK	MainWindow		OK
 Paste Shoutcast URL	MainWindow		Colar URL do Shoutcast
+Play	MainWindow		Play
 Probing station %station% failed	MainWindow		Falha ao verificar estação %station%
 Probing station %station% successful	MainWindow		Sucesso ao verificar estação %station%
 Quit	MainWindow		Sair
@@ -20,6 +33,8 @@ Remove station	MainWindow		Remover estação
 Search	MainWindow		Pesquisar
 Station	MainWindow		Estação
 Station %s did not respond correctly and could not be added	MainWindow		A estação %s não respondeu corretamente e não pôde ser adicionada
+Stop	MainWindow		Stop
+StreamRadio: Choose logo	MainWindow		StreamRadio: Choose logo
 Unknown station	MainWindow		Estação desconhecida
 unknown title	MainWindow		título desconhecido
 A directory for saving stations has been created in your settings folder. Link this directory to your deskbar menu to play stations directly.	Station		Um diretório para salvar estações foi criada na pasta de configurações. Adicione este diretório no Deskbar para reproduzir estações diretamente.
@@ -27,18 +42,12 @@ OK	Station		OK
 Stations directory created	Station		Diretório de estações criada
 A player for online radio.	RadioApp		Um reprodutor para rádio online.
 Usage: StreamRadio <filename>\n<filename> should be a Shoutcast playlist file.\nIf the station already exists, it is made to play otherwise it is added.\n	RadioApp		Uso: StreamRadio <nome do arquivo>\n<nome do arquivo> precisa ser um arquivo de playlist do Shoutcast.\nSe a estação já existe, ela é reproduzida, caso contrário ela é adicionada à lista.\n
-Add	StationFinder		Adicionar
-Add station failed	StationFinder		Falha ao adicionar estação
-Find stations	StationFinder		Localizar estações
-OK	StationFinder		OK
-Search by	StationFinder		Pesquisar por
-Search for	StationFinder		Pesquisar
-Service	StationFinder		Serviço
-Station %s did not respond correctly and could not be added	StationFinder		A estação %s não respondeu corretamente e não pôde ser adicionada
-Community Radio Browser	StationFinderRadioNetwork		Community Radio Browser
-Genre	StationPanel		Gênero
-Name	StationPanel		Nome
-Station URL	StationPanel		URL da estação
-Stream URL	StationPanel		URL de transmissão
-listenlive.eu [experimental]	StationFinderListenLive		listenlive.eu [experimental]
+Country	StationFinderRadioNetwork		Country
+Language	StationFinderRadioNetwork		Language
+Name	StationFinderRadioNetwork		Name
+Tag	StationFinderRadioNetwork		Tag
+Name:	StationPanel		Name:
+Stream:	StationPanel		Stream:
+Tag:	StationPanel		Tag:
+Website:	StationPanel		Website:
 StreamRadio	System name		StreamRadio

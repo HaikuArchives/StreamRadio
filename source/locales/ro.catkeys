@@ -1,4 +1,15 @@
-1	Romanian	application/x-vnd.Fishpond-StreamRadio	1780791103
+1	Romanian	application/x-vnd.Fishpond-StreamRadio	1098353061
+{0, plural,one{# station}other{# stations}}	StationFinder		{0, plural,one{# station}other{# stations}}
+Add	StationFinder		Adaugă
+Add station failed	StationFinder		Adăugarea stației a eșuat
+Choose term	StationFinder		Choose term
+Find stations	StationFinder		Caută stații
+OK	StationFinder		OK
+Search by:	StationFinder		Search by:
+Search for:	StationFinder		Search for:
+Service:	StationFinder		Service:
+Station %s did not respond correctly and could not be added	StationFinder		Stația %s nu a răspuns corect și nu a putut fi adăugată
+%i kbps	StationList	kilobits per second	%i kbps
 %station% now plays %title%	MainWindow		%station% redează acum %title%
 About	MainWindow		Despre
 Add station failed	MainWindow		Adăugarea stației a eșuat
@@ -6,6 +17,7 @@ Added station %s to list	MainWindow		S-a adăugat stația %s la listă
 Allow parallel playback	MainWindow		Permite redarea paralelă
 App	MainWindow		Aplicație
 Check station	MainWindow		Verifică stația
+Choose logo…	MainWindow		Choose logo…
 Failed playing station %s: %s	MainWindow		Nu s-a putut reda stația %s: %s
 File %s could not be loaded as a station	MainWindow		Fișierul %s nu a putut fi încărcat ca o stație
 Find stations…	MainWindow		Caută stații…
@@ -13,6 +25,7 @@ Help…	MainWindow		Ajutor…
 Now playing %s	MainWindow		Se redă acum %s
 OK	MainWindow		OK
 Paste Shoutcast URL	MainWindow		Lipește URL-ul Shoutcast
+Play	MainWindow		Play
 Probing station %station% failed	MainWindow		Testarea stației %station% a eșuat
 Probing station %station% successful	MainWindow		Testarea stației %station% a reușit
 Quit	MainWindow		Ieșire
@@ -20,6 +33,8 @@ Remove station	MainWindow		Elimină stația
 Search	MainWindow		Caută
 Station	MainWindow		Stație
 Station %s did not respond correctly and could not be added	MainWindow		Stația %s nu a răspuns corect și nu a putut fi adăugată
+Stop	MainWindow		Stop
+StreamRadio: Choose logo	MainWindow		StreamRadio: Choose logo
 Unknown station	MainWindow		Stație necunoscută
 unknown title	MainWindow		titlu necunoscut
 A directory for saving stations has been created in your settings folder. Link this directory to your deskbar menu to play stations directly.	Station		Un director pentru salvarea stațiilor a fost creat în dosarul de configurări. Legați acest director de meniul deskbar-ului pentru a reda stații direct.
@@ -27,18 +42,12 @@ OK	Station		OK
 Stations directory created	Station		Director de stații creat
 A player for online radio.	RadioApp		Un player pentru radio online.
 Usage: StreamRadio <filename>\n<filename> should be a Shoutcast playlist file.\nIf the station already exists, it is made to play otherwise it is added.\n	RadioApp		Utilizare: StreamRadio <filename>\n<filename> ar trebui să fie un fișier listă de redare Shoutcast.\nDacă stația deja există, este redată, altfel este adăugată.\n
-Add	StationFinder		Adaugă
-Add station failed	StationFinder		Adăugarea stației a eșuat
-Find stations	StationFinder		Caută stații
-OK	StationFinder		OK
-Search by	StationFinder		Caută după
-Search for	StationFinder		Caută pentru
-Service	StationFinder		Serviciu
-Station %s did not respond correctly and could not be added	StationFinder		Stația %s nu a răspuns corect și nu a putut fi adăugată
-Community Radio Browser	StationFinderRadioNetwork		Navigator radio al comunității
-Genre	StationPanel		Gen
-Name	StationPanel		Nume
-Station URL	StationPanel		URL stație
-Stream URL	StationPanel		URL flux
-listenlive.eu [experimental]	StationFinderListenLive		listenlive.eu [experimental]
+Country	StationFinderRadioNetwork		Country
+Language	StationFinderRadioNetwork		Language
+Name	StationFinderRadioNetwork		Name
+Tag	StationFinderRadioNetwork		Tag
+Name:	StationPanel		Name:
+Stream:	StationPanel		Stream:
+Tag:	StationPanel		Tag:
+Website:	StationPanel		Website:
 StreamRadio	System name		StreamRadio
