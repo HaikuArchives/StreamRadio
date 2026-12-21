@@ -20,12 +20,16 @@
 #include "StreamIO.h"
 
 #define __USE_GNU
+#include <errno.h>
+#include <stdlib.h>
 #include <regex.h>
+#include <string.h>
 
 #include <Catalog.h>
 #include <MediaIO.h>
 #include <NetworkAddressResolver.h>
 #include <Socket.h>
+#include <TextEncoding.h>
 #include <Url.h>
 
 #include "Debug.h"
@@ -41,6 +45,75 @@ const char kMpegHeader2 = '\xe0';
 
 #undef B_TRANSLATION_CONTEXT
 #define B_TRANSLATION_CONTEXT "StreamIO"
+
+
+static char*
+unescapeHTML(char* buffer)
+{
+	size_t length = strlen(buffer);
+	char* raw = (char*)memchr(buffer, '&', length);
+	if (raw == nullptr)
+		return buffer;
+	char* clean = raw;
+
+	while (length > 0) {
+		if (raw[1] == '#') {
+			char* next;
+			int base;
+			if (raw[2] == 'x' || raw[2] == 'X') {
+				next = raw + 3;
+				base = 16;
+			} else {
+				next = raw + 2;
+				base = 10;
+			}
+
+			errno = 0;
+			long codepoint = strtol(next, &next, base);
+			if (errno == 0 && codepoint > 0 && *next == ';') {
+				if (codepoint < 0x80)
+					*(clean++) = codepoint;
+				else if (codepoint < 0x800) {
+					*(clean++) = 0xc0 | (codepoint >> 6);
+					*(clean++) = 0x80 | (codepoint & 0x3f);
+				} else if (codepoint < 0x10000) {
+					*(clean++) = 0xe0 | (codepoint >> 12);
+					*(clean++) = 0x80 | ((codepoint >> 6) & 0x3f);
+					*(clean++) = 0x80 | (codepoint & 0x3f);
+				} else if (codepoint <= 0x10ffff) {
+					*(clean++) = 0xf0 | (codepoint >> 18);
+					*(clean++) = 0x80 | ((codepoint >> 12) & 0x3f);
+					*(clean++) = 0x80 | ((codepoint >> 6) & 0x3f);
+					*(clean++) = 0x80 | (codepoint & 0x3f);
+				}
+				length -= next - raw + 1;
+				raw = next + 1;
+			} else {
+				*(clean++) = *(raw++);
+				length--;
+			}
+		}
+
+		char* next = (char*)memchr(raw, '&', length);
+		if (next == nullptr) {
+			memmove(clean, raw, length);
+			clean[length + 1] = '\0';
+			printf("%s\n", buffer);
+			return buffer;
+		}
+		if (next != raw) {
+			size_t n = next - raw;
+			memmove(clean, raw, n);
+			raw = next;
+			length -= n;
+			clean += n;
+		}
+	}
+	clean[1] = '\0';
+
+	printf("%s\n", buffer);
+	return buffer;
+}
 
 
 StreamIO::StreamIO(Station* station, BLooper* metaListener)
@@ -387,6 +460,16 @@ StreamIO::_ProcessMeta()
 	if (fMetaListener == NULL)
 		return;
 
+	bigtime_t t0 = system_time_nsecs();
+	char decoded[4 * sizeof(fMetaBuffer)];
+	BPrivate::BTextEncoding decoder(fMetaBuffer, strlen(fMetaBuffer));
+	size_t decodedLength = sizeof(decoded);
+	size_t consumed = sizeof(fMetaBuffer);
+	decoder.Decode(fMetaBuffer, consumed, decoded, decodedLength);
+	bigtime_t t1 = system_time_nsecs();
+
+	printf("  %s    %ld\n%s\n%s\n", decoder.GetName().String(), t1-t0, fMetaBuffer, decoded);
+
 	regmatch_t matches[4];
 	regex_t regex;
 
@@ -397,7 +480,7 @@ StreamIO::_ProcessMeta()
 		RE_ICASE | RE_DOT_NEWLINE | RE_DOT_NOT_NULL | RE_NO_BK_PARENS | RE_NO_BK_VBAR
 			| RE_BACKSLASH_ESCAPE_IN_LISTS);
 
-	char* text = fMetaBuffer;
+	char* text = decoded;
 	while ((res = regexec(&regex, text, 3, matches, 0)) == 0) {
 		text[matches[1].rm_eo] = 0;
 		text[matches[2].rm_eo] = 0;
@@ -405,7 +488,7 @@ StreamIO::_ProcessMeta()
 		if (text[matches[2].rm_so] == 0)
 			msg->AddString(strlwr(text + matches[1].rm_so), fIcyName);
 		else
-			msg->AddString(strlwr(text + matches[1].rm_so), text + matches[2].rm_so);
+			msg->AddString(strlwr(text + matches[1].rm_so), unescapeHTML(text + matches[2].rm_so));
 
 		text += matches[0].rm_eo;
 	}
