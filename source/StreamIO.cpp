@@ -115,7 +115,7 @@ StreamIO::StreamIO(Station* station, BLooper* metaListener)
 	fInputAdapter = BuildInputAdapter();
 
 	const char* mime = fStation->Mime()->Type();
-	if (!strcmp(mime, "audio/mpeg") || !strcmp(mime, "audio/aacp"))
+	if (mime != nullptr && (!strcmp(mime, "audio/mpeg") || !strcmp(mime, "audio/aacp")))
 		fDataFuncs.Add(&StreamIO::_DataUnsyncedReceived);
 
 	fDataFuncs.Add(&StreamIO::_DataSyncedReceived);
