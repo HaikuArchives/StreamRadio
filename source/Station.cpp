@@ -320,8 +320,13 @@ Station::Probe()
 	}
 
 	int32 index;
-	if ((index = headers.HasHeader("content-type")) >= 0)
-		fMime.SetTo(headers.HeaderValue("content-type"));
+	if ((index = headers.HasHeader("content-type")) >= 0) {
+		BString contentType = headers[index].Value();
+		int32 separator = contentType.FindFirst(';');
+		if (separator >= 0)
+			contentType.Truncate(separator);
+		fMime.SetTo(contentType.String());
+	}
 
 	// If the station has no name, try to use the Icy-Name header
 	if ((index = headers.HasHeader("Icy-Name")) >= 0 && fName.IsEmpty())
